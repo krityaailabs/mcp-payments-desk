@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "payments-desk": {
+      "type": "stdio",
+      "command": "python",
+      "args": ["payments_desk/server.py"],
+      "protocolEra": "modern"
+    },
+    "healthcare-desk": {
+      "type": "stdio",
+      "command": "python",
+      "args": ["healthcare_desk/server.py"],
+      "protocolEra": "modern"
+    }
+  }
+}

@@ -6,6 +6,10 @@ It is a small MCP server for a bank's support assistant. A customer asks *"My pa
 
 The same three building blocks, in a second sector, are in [`healthcare_desk/`](healthcare_desk/server.py).
 
+It runs on the current protocol, the stateless **2026-07-28** revision the video covers in chapter 8, with the official MCP Python SDK **2.3.0**.
+
+> **Following along with the video?** The code on screen uses the SDK's older names: `from mcp.server.fastmcp import FastMCP` and `mcp = FastMCP(...)`. In SDK 2.x these became `from mcp.server.mcpserver import MCPServer` and `mcp = MCPServer(...)`. Everything else (the decorators, the docstrings, `mcp.run()`) is exactly as shown. The old import fails on today's `pip install mcp`, so use the code in this repo.
+
 > **All data in this repo is made up for the demo.** The payments, the refund policy, the appointment slots and the discharge guidelines are samples. They are not any real bank's or hospital's data or policy, and nothing here is financial or medical advice.
 
 ## What's inside
@@ -47,19 +51,27 @@ pip install -r requirements.txt
 python tests/smoke_test.py
 ```
 
-The smoke test starts each server, lists its tools, resources and prompts, and calls each one once. It ends with `All checks passed.`
+The smoke test starts each server, checks it speaks protocol 2026-07-28, lists its tools, resources and prompts, and calls each one once. It ends with `All checks passed.`
 
 ## Test it with the MCP Inspector
 
 The Inspector is a small web tool from the MCP project. It connects to your server, lists what it offers, and lets you call each piece by hand. Always test here before you plug a server into an AI app.
 
-You need Node.js for this one:
+You need Node.js 22.23.4, 24.22.1 or 26.12.1 or newer. From the repo root, with the virtual environment active:
 
 ```bash
-npx @modelcontextprotocol/inspector python payments_desk/server.py
+npx @modelcontextprotocol/inspector@2.17.0 --config inspector/mcp.json --server payments-desk
 ```
 
 Open the link it prints, connect, then try the `get_payment_status` tool with the reference `PAY-1042`.
+
+Use the config file, not just `python payments_desk/server.py`. The Inspector talks the older protocol unless it is told otherwise, and [`inspector/mcp.json`](inspector/mcp.json) sets `"protocolEra": "modern"` so it speaks 2026-07-28. For the healthcare server, use `--server healthcare-desk`.
+
+No browser? Add `--cli` and a method, for example:
+
+```bash
+npx @modelcontextprotocol/inspector@2.17.0 --cli --config inspector/mcp.json --server payments-desk --method tools/call --tool-name get_payment_status --tool-arg reference=PAY-1042
+```
 
 Sample references to try: `PAY-1042` (failed), `PAY-1043` (completed), `PAY-1044` (pending). Anything else returns `not found`.
 
@@ -77,17 +89,9 @@ Replace `C:/path/to/mcp-payments-desk` with where you cloned the repo. Point `co
 
 Restart the app. Then ask it *"Why did my payment PAY-1042 fail?"* and watch it call your code.
 
-## Using mcp 2.x
+The server answers both the 2026-07-28 protocol and the older handshake, so it works with apps that have not moved to the new revision yet.
 
-This repo pins `mcp<2`, because the video uses `FastMCP` from version 1. In `mcp` 2.x, `FastMCP` was renamed to `MCPServer`, so the video's import fails there. If you want version 2, change two lines in each server:
-
-```python
-from mcp.server.mcpserver import MCPServer
-
-mcp = MCPServer("Payments desk")
-```
-
-The decorators (`@mcp.tool()`, `@mcp.resource(...)`, `@mcp.prompt()`) and `mcp.run()` stay the same. Then install with `pip install "mcp>=2"`. For the rest of the changes, see the [official migration guide](https://py.sdk.modelcontextprotocol.io/v2/migration/#fastmcp-renamed-to-mcpserver).
+For everything else that changed between SDK 1.x and 2.x, see the [official migration guide](https://py.sdk.modelcontextprotocol.io/v2/migration/).
 
 ## Before you use this pattern for real
 
@@ -101,7 +105,8 @@ The decorators (`@mcp.tool()`, `@mcp.resource(...)`, `@mcp.prompt()`) and `mcp.r
 payments_desk/server.py     the server from the video
 healthcare_desk/server.py   the same pattern for healthcare
 config/                     host config examples
-tests/smoke_test.py         starts each server over stdio and calls every piece
+inspector/mcp.json          MCP Inspector config, set to the 2026-07-28 protocol
+tests/smoke_test.py         starts each server over stdio, checks the protocol and calls every piece
 requirements.txt
 ```
 

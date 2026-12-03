@@ -2,9 +2,9 @@
 
 All data here is made up for the demo. It is not medical advice.
 """
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
-mcp = FastMCP("Healthcare desk")
+mcp = MCPServer("Healthcare desk")
 
 # Demo data. In a real hospital this lookup would call the scheduling system.
 SAMPLE_SLOTS = {

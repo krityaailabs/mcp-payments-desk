@@ -1,2 +1,2 @@
-# The code matches the video (mcp 1.x, FastMCP). For mcp 2.x see "Using mcp 2.x" in the README.
-mcp>=1.2,<2
+# MCP Python SDK 2.3.0: speaks the stateless 2026-07-28 protocol.
+mcp==2.3.0

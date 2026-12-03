@@ -2,9 +2,9 @@
 
 One tool, one resource and one prompt. All data here is made up for the demo.
 """
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
-mcp = FastMCP("Payments desk")
+mcp = MCPServer("Payments desk")
 
 # Demo data. In a real bank this lookup would call the core banking system or payments hub.
 SAMPLE_PAYMENTS = {
