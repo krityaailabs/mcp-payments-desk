@@ -104,3 +104,7 @@ config/                     host config examples
 tests/smoke_test.py         starts each server over stdio and calls every piece
 requirements.txt
 ```
+
+## License
+
+[MIT](LICENSE) © 2026 Kritya AI Labs
