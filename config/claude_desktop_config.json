@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "payments-desk": {
+      "command": "C:/path/to/mcp-payments-desk/.venv/Scripts/python.exe",
+      "args": ["C:/path/to/mcp-payments-desk/payments_desk/server.py"]
+    }
+  }
+}
